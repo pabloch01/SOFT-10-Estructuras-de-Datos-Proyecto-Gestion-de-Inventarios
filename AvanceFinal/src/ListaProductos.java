@@ -7,6 +7,10 @@ public class ListaProductos {
         primero = null;
     }
 
+    public Nodo getPrimero() {
+        return primero;
+    }
+
     public boolean estaVacia() {
         return primero == null;
     }

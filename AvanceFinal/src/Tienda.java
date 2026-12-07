@@ -96,6 +96,19 @@ public class Tienda {
         return true;
     }
 
+    // Devuelve al inventario todas las unidades del carrito del cliente y lo deja vacío (compra cancelada)
+    public void cancelarCompra(Cliente cliente){
+        if (cliente == null) return;
+
+        Nodo actual = cliente.getCarrito().getPrimero();
+        while (actual != null){
+            // insertar() suma la cantidad cuando el producto ya existe en el inventario
+            inventario.insertar(actual.getDato());
+            actual = actual.getSiguiente();
+        }
+        cliente.setCarrito(new ListaProductos());
+    }
+
     /**
      * Encola al cliente y agrega su ubicación como vértice del mapa si todavía no existe.
      * Si la ubicación es nueva, queda desconectada hasta que se agregue una arista.
