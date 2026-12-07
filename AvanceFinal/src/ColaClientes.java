@@ -93,6 +93,29 @@ public class ColaClientes {
         return mejor.getCliente();
     }
 
+    /**
+     * Devuelve al cliente que sería atendido a continuación (mayor prioridad y,
+     * en empate, el más cercano al frente) sin sacarlo de la cola.
+     *
+     * @return el siguiente cliente a atender, o null si la cola está vacía
+     */
+    public Cliente verSiguiente() {
+        if (estaVacia()) {
+            return null;
+        }
+
+        NodoCliente mejor = frente;
+        NodoCliente actual = frente.getSiguiente();
+
+        while (actual != null) {
+            if (actual.getCliente().getPrioridad() > mejor.getCliente().getPrioridad()) {
+                mejor = actual;
+            }
+            actual = actual.getSiguiente();
+        }
+        return mejor.getCliente();
+    }
+
     /** Imprime la cola desde el frente hasta el final. */
     public void mostrarCola() {
         if (estaVacia()) {
