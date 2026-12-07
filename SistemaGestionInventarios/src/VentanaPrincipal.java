@@ -684,6 +684,9 @@ public class VentanaPrincipal extends JFrame {
         tabla.setFillsViewportHeight(true);
         tabla.getTableHeader().setReorderingAllowed(false);
         tabla.setFont(Tema.FUENTE);
+        // Fila seleccionada: fondo azul con el texto claro (Nimbus lo oscurece por defecto)
+        tabla.setSelectionBackground(new Color(0x2c4a86));
+        tabla.setSelectionForeground(Tema.TEXTO);
         // Encabezado de columnas con los colores del tema
         tabla.getTableHeader().setDefaultRenderer(new DefaultTableCellRenderer() {
             @Override
