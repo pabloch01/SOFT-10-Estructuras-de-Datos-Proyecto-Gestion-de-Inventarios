@@ -123,6 +123,14 @@ public class Grafo {
         return new ArrayList<>(listaAdyacencia.keySet());
     }
 
+    // Retorna una copia de las aristas de una ubicación (lista vacía si no existe); la usa la interfaz gráfica para dibujar el mapa
+    public List<Arista> getVecinos(String ubicacion) {
+        if (!existeVertice(ubicacion)) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(listaAdyacencia.get(ubicacion));
+    }
+
     // Calcula la ruta más corta entre dos ubicaciones; retorna null si alguna no existe o si no hay camino
     public Ruta calcularRuta(String origen, String destino) {
         if (!existeVertice(origen) || !existeVertice(destino)) {

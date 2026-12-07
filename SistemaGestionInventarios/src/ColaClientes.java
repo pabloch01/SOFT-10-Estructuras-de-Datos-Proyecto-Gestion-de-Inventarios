@@ -116,6 +116,20 @@ public class ColaClientes {
         return mejor.getCliente();
     }
 
+    /**
+     * Devuelve una copia de los clientes en orden de cola (del frente al final),
+     * para que la interfaz gráfica pueda mostrarlos sin modificar la cola.
+     */
+    public java.util.List<Cliente> getClientes() {
+        java.util.List<Cliente> clientes = new java.util.ArrayList<>();
+        NodoCliente actual = frente;
+        while (actual != null) {
+            clientes.add(actual.getCliente());
+            actual = actual.getSiguiente();
+        }
+        return clientes;
+    }
+
     /** Imprime la cola desde el frente hasta el final. */
     public void mostrarCola() {
         if (estaVacia()) {
