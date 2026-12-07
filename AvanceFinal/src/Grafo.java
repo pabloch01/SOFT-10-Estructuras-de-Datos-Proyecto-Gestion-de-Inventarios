@@ -122,4 +122,22 @@ public class Grafo {
     public List<String> getUbicaciones() {
         return new ArrayList<>(listaAdyacencia.keySet());
     }
+
+    // Calcula la ruta más corta entre dos ubicaciones; retorna null si alguna no existe o si no hay camino
+    public Ruta calcularRuta(String origen, String destino) {
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return null;
+        }
+
+        Map<String, Integer> distancias = new HashMap<>();
+        Map<String, String> predecesores = new HashMap<>();
+        algoritmoDijkstra(origen, distancias, predecesores);
+
+        List<String> camino = reconstruirCamino(origen, destino, predecesores);
+        if (camino.isEmpty()) {
+            return null;
+        }
+
+        return new Ruta(camino, distancias.get(destino));
+    }
 }
